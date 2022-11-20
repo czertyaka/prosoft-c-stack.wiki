@@ -1,4 +1,4 @@
-Оглавление
+**Оглавление**
 ***
 1. [Введение](https://github.com/czertyaka/prosoft-c-stack/wiki/Introduction)
 2. [Структура данных стек](https://github.com/czertyaka/prosoft-c-stack/wiki/Stack-the-data-structure)
