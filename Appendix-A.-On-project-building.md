@@ -132,6 +132,8 @@
     ```
 
 10. Зарегистрировать исполняемый файл как тест. Команда не имеет эффекта/приводит к ошибке если не было включено тестирование командой `enable_testing`.
+Отдельно про тестирование
+[тут](https://github.com/czertyaka/prosoft-c-stack/wiki/Appendix-B.-Unit-tests).
     ```cmake
     add_test(NAME cstack_test COMMAND cstack_test)
     ```
