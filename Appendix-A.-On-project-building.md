@@ -133,3 +133,43 @@
     ```cmake
     add_test(NAME cstack_test COMMAND cstack_test)
     ```
+
+`cmake` предоставляет возможность посмотреть команды компиляции, которые зашиты в сгенерированные им файлы сборки. Для этого нужно включить
+`cmake`-[опцию](https://cmake.org/cmake/help/latest/command/option.html)
+[CMAKE_EXPORT_COMPILE_COMMANDS](https://cmake.org/cmake/help/latest/variable/CMAKE_EXPORT_COMPILE_COMMANDS.html)
+(сделать это можно прямо в командной строке).
+В этом случае `cmake` во время выполнения сгенерирует файл `compile_commands.json`.
+```
+$ cmake ../src -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-- The C compiler identification is GNU 12.2.1
+-- The CXX compiler identification is GNU 12.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/o.pyhov/projects/cstack/build
+$ cat compile_commands.json
+[
+{
+  "directory": "/home/o.pyhov/projects/cstack/build",
+  "command": "/usr/bin/cc  -I/home/o.pyhov/projects/cstack/build/googletest-prefix/src/googletest/googletest/include -I/home/o.pyhov/projects/cstack/build/googletest-prefix/src/googletest/googlemock/include  -Wall -Wextra -Wformat -Wformat-security -Werror -o CMakeFiles/cstack.dir/cstack.c.o -c /home/o.pyhov/projects/cstack/src/cstack.c",
+  "file": "/home/o.pyhov/projects/cstack/src/cstack.c"
+},
+{
+  "directory": "/home/o.pyhov/projects/cstack/build",
+  "command": "/usr/bin/c++  -I/home/o.pyhov/projects/cstack/build/googletest-prefix/src/googletest/googletest/include -I/home/o.pyhov/projects/cstack/build/googletest-prefix/src/googletest/googlemock/include  -Wall -Wextra -Wformat -Wformat-security -Werror -fsanitize=undefined -fsanitize=address -o CMakeFiles/cstack_test.dir/test.cpp.o -c /home/o.pyhov/projects/cstack/src/test.cpp",
+  "file": "/home/o.pyhov/projects/cstack/src/test.cpp"
+}
+]%
+```
